@@ -59,6 +59,14 @@ There is one shared password and no user accounts. The planned Supabase move rep
 - `/api/enquire` waits for its emails. It also sends the customer a confirmation, and returns an error if sending fails.
 - `/api/contact` and `/api/sell-bike` reply "received" first and send the email afterwards. A Gmail failure, such as a revoked app password, is only logged in Vercel. The visitor still sees success and the shop gets nothing, so check the Vercel function logs if enquiries stop arriving.
 
+## SEO
+
+- **Site URL:** `lib/site.ts` reads `NEXT_PUBLIC_SITE_URL` (or Vercel's production domain). It is fixed when the site is built, so redeploy after changing it. Business name, address and phone for SEO also live there.
+- **Metadata:** `app/layout.tsx` sets the title template (`%s | Bicycles2U`) and site-wide defaults. Each page calls `pageMetadata()` from `lib/site.ts` for its title, description, canonical URL and share image. Bike pages build theirs from the Shopify product.
+- **Share images:** `public/og/*.jpg`, made by `npx tsx scripts/generate-og-images.tsx` (edit the copy at the top of that file). Bike pages share the bike's main photo.
+- **Structured data:** `components/seo/json-ld.tsx`. Every page carries a `BicycleStore` (address, phone). Bike pages add a `Product` (price, used condition, in stock or sold) and breadcrumbs.
+- **Crawlers:** `app/robots.ts` allows search and AI crawlers and blocks `/admin` and `/api`. `app/sitemap.ts` lists all pages and bikes, refreshed hourly. `app/llms.txt/route.ts` serves a plain-text summary and the current bikes for AI assistants. The admin area is also `noindex`.
+
 ## Styling
 
 Tailwind v4 (`app/globals.css`) and MUI components are used side by side. Most page sections are MUI with `sx` props. The look is documented in [DESIGN.md](../DESIGN.md).

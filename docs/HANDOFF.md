@@ -2,7 +2,7 @@
 
 Everything a new developer needs beyond the code: who owns what, how routine changes are made, what's broken or risky, and what's in progress. Read the [README](../README.md) and [ARCHITECTURE.md](ARCHITECTURE.md) first.
 
-Last updated: 5 December 2026.
+Last updated: 6 December 2026.
 
 ## Accounts and ownership
 
@@ -34,25 +34,22 @@ Secrets live only in Vercel environment variables and developers' `.env.local` f
 
 ## Known issues and risks
 
-- **`ADMIN_SESSION_SECRET` must be set in Vercel (32+ characters) before this cleanup is deployed.** The admin cookie is now signed with it, and without it admin login stops working. Before this change, the cookie wasn't signed at all and could be forged by anyone.
+- **`ADMIN_SESSION_SECRET` must be set in Vercel (32+ characters) before `feat/site-update` is deployed.** The admin cookie is now signed with it, and without it admin login stops working. Before this change, the cookie wasn't signed at all and could be forged by anyone.
 - **Contact and sell-a-bike emails can fail silently** (see ARCHITECTURE → Email).
 - **Vercel image optimisation usage ran out last month.** Every `next/image` of a Shopify photo goes through Vercel's optimiser. The planned fix serves pre-sized photos directly and turns the optimiser off for them.
 - **One shared admin password**, no per-person accounts or audit trail
-- **No SEO basics yet:** no `robots.txt`, sitemap, Open Graph image or structured data
+- **Google Search Console isn't set up yet.** The site side is done (see ARCHITECTURE → SEO). Whoever controls the domain needs to verify it in Search Console (HTML tag method → put the token in `GOOGLE_SITE_VERIFICATION`, or DNS), then submit `/sitemap.xml`.
 - **ESLint isn't installed**, so `npm run lint` fails until it's added
 - **`scripts/` are one-off Shopify batch uploads** with hard-coded bike lists. They need `npx tsx`, and `dotenv` installed. Keep them for reference only; they become obsolete after the Supabase move.
 - Unused Shopify cart code (`components/providers/cart-provider.tsx`, `components/shop/cart-drawer.tsx`) is still mounted in `app/layout.tsx`. It's left in place until the Supabase move replaces the shop's data layer.
 
 ## Work in progress
 
-These branches existed when this was written. Check their state before starting related work.
+All finished work is on one branch, **`feat/site-update`**, as separate commits: signed admin sessions, code cleanup, docs, the warranty change, the Supabase schema migration and SEO. Merge it to `main` to release it. Before deploying, set `ADMIN_SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL` in Vercel.
 
-| Branch | What | State |
-| --- | --- | --- |
-| `feat/supabase-migration` | Single schema migration for moving off Shopify: bikes, photos with size variants, Stripe payments (off by default), webhook log | Draft migration, tested on Postgres; no Supabase project yet |
-| `fix/warranty-terms` | Carbon frames covered 12 months from sale date, groupsets 6 months | Ready to merge |
-| `feat/service-subscriptions` | Subscription servicing plans and booking flow, Stripe-ready but off | In progress |
-| `chore/repo-cleanup` | This cleanup: dead code removed, components grouped by area, signed admin sessions, these docs | Ready for review |
+The older branches `chore/repo-cleanup`, `fix/warranty-terms` and `feat/supabase-migration` are contained in it and can be deleted.
+
+Not built yet: subscription servicing (a first attempt failed and left no code), the Shopify → Supabase data move, the new upload flow, moving photo resizing off Vercel, and the Stripe backend.
 
 Decisions already made:
 

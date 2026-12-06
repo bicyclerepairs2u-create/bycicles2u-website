@@ -46,6 +46,8 @@ All of these are in [.env.example](.env.example). Set the same ones in the Verce
 | `ADMIN_PASSWORD` | Admin login at `/admin/login` | Choose one |
 | `ADMIN_SESSION_SECRET` | Signs the admin login cookie. **Required, 32+ random characters.** Login fails without it. | `openssl rand -hex 32` |
 | `GMAIL_USER` | Sender and recipient of form emails | The shop's Gmail address |
+| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, share images. Falls back to Vercel's production domain. | e.g. `https://www.bicycles2u.com.au` |
+| `GOOGLE_SITE_VERIFICATION` | Optional. Search Console HTML-tag verification | Search Console → Settings → Ownership verification |
 | `GMAIL_APP_PASSWORD` | Gmail SMTP | Google Account → Security → App passwords (needs 2-Step Verification) |
 
 ## Project layout
@@ -72,9 +74,10 @@ components/
 lib/
   shopify/              Storefront client, Admin client, tag generator, OAuth token manager
   server/               Server-only helpers: admin session, mailer, upload limits
+  site.ts               Site URL, business details, page metadata helper
   bike-sizes.ts         Frame size ↔ S/M/L definitions (sizing, filters, tags)
   compress-image.ts     In-browser photo resize before upload
-scripts/                One-off Shopify bulk upload and duplicate check scripts (run with npx tsx)
+scripts/                Share image generator, plus one-off Shopify upload scripts (run with npx tsx)
 docs/                   Architecture, handoff and Shopify product setup guides
 DESIGN.md               Visual design system (colours, type, components)
 ```
