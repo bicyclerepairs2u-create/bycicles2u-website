@@ -18,8 +18,8 @@ import {
   Link,
   CircularProgress,
 } from "@mui/material"
-import Navigation from "@/components/navigation"
-import Footer from "@/components/footer"
+import Navigation from "@/components/layout/navigation"
+import Footer from "@/components/layout/footer"
 import { compressImage } from "@/lib/compress-image"
 
 export default function SellBikeForm() {

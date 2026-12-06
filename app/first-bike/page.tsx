@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import FirstBikeGuide from "@/components/first-bike-guide"
+import FirstBikeGuide from "@/components/tools/first-bike-guide"
 
 export const metadata: Metadata = {
   title: "Buying Your First Road Bike - Complete Guide | Bicycles2U",

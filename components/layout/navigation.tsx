@@ -11,7 +11,7 @@ import {
   Box,
   Container,
 } from "@mui/material"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ThemeToggle } from "@/components/layout/theme-toggle"
 
 const navItems = [
   { label: "Home", href: "#home", type: "section" },

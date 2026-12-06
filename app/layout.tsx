@@ -7,7 +7,7 @@ import { CartProvider } from "@/components/providers/cart-provider"
 import { CompareProvider } from "@/components/providers/compare-provider"
 import { CartDrawer } from "@/components/shop/cart-drawer"
 import { CompareDrawer } from "@/components/shop/compare-drawer"
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from "@/components/layout/theme-provider"
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "700"],

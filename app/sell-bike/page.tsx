@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import SellBikeForm from "@/components/sell-bike-form"
+import SellBikeForm from "@/components/tools/sell-bike-form"
 
 export const metadata: Metadata = {
   title: "Sell Your Bike - Bicycles2U",

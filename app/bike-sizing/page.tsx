@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import BikeSizingForm from "@/components/bike-sizing-form"
+import BikeSizingForm from "@/components/tools/bike-sizing-form"
 
 export const metadata: Metadata = {
   title: "Find Your Bike Size | Bicycles2U",

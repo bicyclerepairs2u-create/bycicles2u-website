@@ -24,8 +24,8 @@ import {
   AccordionDetails,
 } from "@mui/material"
 import Link from "next/link"
-import Navigation from "@/components/navigation"
-import Footer from "@/components/footer"
+import Navigation from "@/components/layout/navigation"
+import Footer from "@/components/layout/footer"
 import { SIZE_DEFINITIONS, getSizeFromFrame, type SizeCategory, type SizeDefinition } from "@/lib/bike-sizes"
 
 export default function BikeSizingForm() {

@@ -2,8 +2,8 @@ import { Suspense } from 'react'
 import { getProducts, isShopifyConfigured } from '@/lib/shopify'
 import { ShopFilters } from '@/components/shop/shop-filters'
 import { CompareBar } from '@/components/shop/compare-bar'
-import Navigation from '@/components/navigation'
-import Footer from '@/components/footer'
+import Navigation from '@/components/layout/navigation'
+import Footer from '@/components/layout/footer'
 
 export const metadata = {
   title: 'Shop | Bicycles2U',

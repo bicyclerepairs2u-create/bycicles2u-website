@@ -2,8 +2,8 @@
 
 import { Box, Container, Typography, Paper, Divider, Link } from "@mui/material"
 import { useRouter } from "next/navigation"
-import Navigation from "@/components/navigation"
-import Footer from "@/components/footer"
+import Navigation from "@/components/layout/navigation"
+import Footer from "@/components/layout/footer"
 
 export default function TermsOfService() {
   const router = useRouter()
