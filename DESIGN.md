@@ -389,4 +389,4 @@ When implementing the Dark Carbon aesthetic on a new page:
 - **Colors defined in**: `app/globals.css` (CSS variables)
 - **Shop page example**: `app/shop/page.tsx`
 - **Product card example**: `components/shop/product-card.tsx`
-- **Style exploration**: `app/styles/page.tsx`
+- **Style exploration**: the old `/styles` playground page was removed in the repo cleanup (see git history)
