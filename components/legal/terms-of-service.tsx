@@ -151,7 +151,7 @@ export default function TermsOfService() {
                 mb: 4,
               }}
             >
-              Last updated: January 30, 2026
+              Last updated: December 5, 2026
             </Typography>
 
             <Divider sx={{ mb: 4, borderColor: "var(--theme-border)" }} />
@@ -337,14 +337,14 @@ export default function TermsOfService() {
                 Carbon Fibre Frame Warranty
               </Typography>
               <Typography variant="body1" sx={bodyStyle}>
-                For your peace of mind, any cracks discovered in a carbon fibre frame after purchase will be covered under our warranty. We will provide either a replacement bike or a full refund at our discretion. This warranty does <strong>not</strong> cover cracks resulting from neglect, misuse, or any incident involving a collision or crash.
+                For your peace of mind, any cracks discovered in a carbon fibre frame within <strong>12 months</strong> of the sale date will be covered under our warranty. We will provide either a replacement bike or a full refund at our discretion. This warranty does <strong>not</strong> cover cracks resulting from neglect, misuse, or any incident involving a collision or crash.
               </Typography>
 
               <Typography variant="body1" sx={{ ...bodyStyle, fontWeight: 600, color: "var(--theme-text-primary)" }}>
-                Mechanical Parts Warranty
+                Mechanical Groupset Warranty
               </Typography>
               <Typography variant="body1" sx={bodyStyle}>
-                All mechanical components on second-hand road bikes are covered by a <strong>6-month</strong> warranty from the date of purchase. This warranty will be voided if damage results from neglect or improper use, including but not limited to:
+                Mechanical groupsets on second-hand road bikes are covered by a <strong>6-month</strong> warranty from the sale date. This warranty will be voided if damage results from neglect or improper use, including but not limited to:
               </Typography>
               <Box sx={{ pl: 2, mb: 2 }}>
                 {[
