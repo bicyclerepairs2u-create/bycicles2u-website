@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { after } from "next/server"
-import nodemailer from "nodemailer"
+import type { SendMailOptions } from "nodemailer"
+import { createMailer } from "@/lib/server/mailer"
 
 const VALID_IMAGE_TYPES = [
   "image/jpeg",
@@ -95,15 +96,9 @@ ${message}
     // Send email in the background after responding to client
     after(async () => {
       try {
-        const transporter = nodemailer.createTransport({
-          service: "gmail",
-          auth: {
-            user: process.env.GMAIL_USER,
-            pass: process.env.GMAIL_APP_PASSWORD,
-          },
-        })
+        const transporter = createMailer()
 
-        const mailOptions: nodemailer.SendMailOptions = {
+        const mailOptions: SendMailOptions = {
           from: process.env.GMAIL_USER,
           to: process.env.GMAIL_USER,
           replyTo: email,

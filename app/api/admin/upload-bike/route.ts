@@ -1,31 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
+import { verifyAdminSession } from '@/lib/server/admin-session'
 import { createAndPublishProduct } from '@/lib/shopify/admin'
 import { generateTags, generateDescriptionHtml } from '@/lib/shopify/tag-generator'
 import type { BikeUploadFormData } from '@/lib/shopify/admin-types'
-
-// Verify admin session
-async function verifyAdminSession(): Promise<boolean> {
-  const cookieStore = await cookies()
-  const session = cookieStore.get('admin_session')
-
-  if (!session?.value) return false
-
-  try {
-    const decoded = Buffer.from(session.value, 'base64').toString()
-    const [prefix, timestamp] = decoded.split(':')
-
-    if (prefix !== 'admin') return false
-
-    // Check if session is expired (24 hours)
-    const sessionAge = Date.now() - parseInt(timestamp)
-    if (sessionAge > 24 * 60 * 60 * 1000) return false
-
-    return true
-  } catch {
-    return false
-  }
-}
 
 export async function POST(request: NextRequest) {
   if (!(await verifyAdminSession())) {

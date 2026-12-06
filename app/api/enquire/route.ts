@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import nodemailer from "nodemailer"
+import { createMailer } from "@/lib/server/mailer"
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,13 +14,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
-      },
-    })
+    const transporter = createMailer()
 
     // Email to the business
     const businessSubject = `Bike Enquiry — ${bikeTitle}`

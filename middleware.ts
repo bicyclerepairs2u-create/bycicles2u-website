@@ -1,51 +1,24 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { ADMIN_SESSION_COOKIE, isValidAdminSessionToken } from '@/lib/server/admin-session'
 
-export function middleware(request: NextRequest) {
-  // Block access to /styles page
-  if (request.nextUrl.pathname.startsWith('/styles')) {
-    return NextResponse.redirect(new URL('/', request.url))
+// Sends anyone without a valid signed admin session to the login page.
+// API routes under /api/admin check the session again themselves.
+export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/admin/login')) {
+    return NextResponse.next()
   }
 
-  // Only protect /admin routes (except login)
-  if (
-    request.nextUrl.pathname.startsWith('/admin') &&
-    !request.nextUrl.pathname.startsWith('/admin/login')
-  ) {
-    const sessionCookie = request.cookies.get('admin_session')
-
-    if (!sessionCookie?.value) {
-      return NextResponse.redirect(new URL('/admin/login', request.url))
-    }
-
-    // Basic validation (detailed validation in API routes)
-    try {
-      const decoded = Buffer.from(sessionCookie.value, 'base64').toString()
-      if (!decoded.startsWith('admin:')) {
-        return NextResponse.redirect(new URL('/admin/login', request.url))
-      }
-
-      // Check if session is expired (24 hours)
-      const parts = decoded.split(':')
-      if (parts.length >= 2) {
-        const timestamp = parseInt(parts[1])
-        const sessionAge = Date.now() - timestamp
-        if (sessionAge > 24 * 60 * 60 * 1000) {
-          const response = NextResponse.redirect(
-            new URL('/admin/login', request.url)
-          )
-          response.cookies.delete('admin_session')
-          return response
-        }
-      }
-    } catch {
-      return NextResponse.redirect(new URL('/admin/login', request.url))
-    }
+  const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value
+  if (await isValidAdminSessionToken(token)) {
+    return NextResponse.next()
   }
 
-  return NextResponse.next()
+  const response = NextResponse.redirect(new URL('/admin/login', request.url))
+  if (token) response.cookies.delete(ADMIN_SESSION_COOKIE)
+  return response
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/styles/:path*'],
+  matcher: ['/admin/:path*'],
 }

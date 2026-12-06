@@ -1,52 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
+import {
+  ADMIN_SESSION_COOKIE,
+  ADMIN_SESSION_MAX_AGE_SECONDS,
+  createAdminSessionToken,
+  timingSafeEqual,
+} from '@/lib/server/admin-session'
 
 export async function POST(request: NextRequest) {
   try {
     const { password } = await request.json()
 
     const adminPassword = process.env.ADMIN_PASSWORD
-
-    if (!adminPassword) {
+    if (!adminPassword || !process.env.ADMIN_SESSION_SECRET) {
       return NextResponse.json(
-        { error: 'Admin not configured. Please set ADMIN_PASSWORD environment variable.' },
+        { error: 'Admin not configured. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET.' },
         { status: 500 }
       )
     }
 
-    if (password !== adminPassword) {
+    if (typeof password !== 'string' || !timingSafeEqual(password, adminPassword)) {
       return NextResponse.json({ error: 'Invalid password' }, { status: 401 })
     }
 
-    // Set secure session cookie (24 hour expiry)
     const cookieStore = await cookies()
-    const sessionSecret = process.env.ADMIN_SESSION_SECRET || 'default-secret'
-    const sessionToken = Buffer.from(
-      `admin:${Date.now()}:${sessionSecret}`
-    ).toString('base64')
-
-    cookieStore.set('admin_session', sessionToken, {
+    cookieStore.set(ADMIN_SESSION_COOKIE, await createAdminSessionToken(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 60 * 60 * 24, // 24 hours
+      maxAge: ADMIN_SESSION_MAX_AGE_SECONDS,
       path: '/',
     })
 
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Authentication error:', error)
-    return NextResponse.json(
-      { error: 'Authentication failed' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Authentication failed' }, { status: 500 })
   }
 }
 
 export async function DELETE() {
   try {
     const cookieStore = await cookies()
-    cookieStore.delete('admin_session')
+    cookieStore.delete(ADMIN_SESSION_COOKIE)
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Logout error:', error)
