@@ -1,7 +1,11 @@
+import { cache } from 'react'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { getProductByHandle, isShopifyConfigured, formatPrice } from '@/lib/shopify'
+import { getProductByHandle, isShopifyConfigured, formatPrice, type ShopifyProduct } from '@/lib/shopify'
+import { absoluteUrl, metaDescription, pageMetadata } from '@/lib/site'
+import { JsonLd, STORE_ID } from '@/components/seo/json-ld'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
 import { EnquireButton } from './enquire-button'
@@ -12,26 +16,72 @@ interface ProductPageProps {
   params: Promise<{ handle: string }>
 }
 
-export async function generateMetadata({ params }: ProductPageProps) {
+// generateMetadata and the page both need the product; cache() makes that one
+// Shopify request per render instead of two.
+const getProduct = cache(getProductByHandle)
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { handle } = await params
 
   if (!isShopifyConfigured()) {
-    return { title: 'Product | Bicycles2U' }
+    return { title: 'Bike' }
   }
 
-  const product = await getProductByHandle(handle)
+  const product = await getProduct(handle)
 
   if (!product) {
-    return { title: 'Product Not Found | Bicycles2U' }
+    return { title: 'Bike Not Found', robots: { index: false } }
   }
 
-  return {
-    title: `${product.title} | Bicycles2U`,
-    description: product.description,
-    openGraph: {
-      images: product.featuredImage ? [product.featuredImage.url] : [],
+  const price = formatPrice(product.priceRange.minVariantPrice)
+  const status = product.availableForSale ? price : 'Sold'
+  const fallback = `${product.title}, pre-owned ${product.productType || 'bike'} for sale at Bicycles2U in Queens Park, Sydney. ${status}.`
+
+  return pageMetadata({
+    title: `${product.title} (${status})`,
+    description: metaDescription(product.description || fallback),
+    path: `/shop/${product.handle}`,
+    images: product.featuredImage ? [product.featuredImage.url] : undefined,
+  })
+}
+
+function productJsonLd(product: ShopifyProduct) {
+  const url = absoluteUrl(`/shop/${product.handle}`)
+  const price = product.priceRange.minVariantPrice
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      '@id': `${url}#product`,
+      name: product.title,
+      description: product.description || undefined,
+      url,
+      image: product.images.edges.map((e) => e.node.url),
+      brand: product.vendor ? { '@type': 'Brand', name: product.vendor } : undefined,
+      category: product.productType || undefined,
+      itemCondition: 'https://schema.org/UsedCondition',
+      offers: {
+        '@type': 'Offer',
+        url,
+        price: Number(price.amount).toFixed(2),
+        priceCurrency: price.currencyCode,
+        itemCondition: 'https://schema.org/UsedCondition',
+        availability: product.availableForSale
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/SoldOut',
+        seller: { '@id': STORE_ID },
+      },
     },
-  }
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Shop', item: absoluteUrl('/shop') },
+        { '@type': 'ListItem', position: 3, name: product.title, item: url },
+      ],
+    },
+  ]
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -51,7 +101,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     )
   }
 
-  const product = await getProductByHandle(handle)
+  const product = await getProduct(handle)
 
   if (!product) {
     notFound()
@@ -63,6 +113,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <main className="bg-[var(--theme-bg-primary)]">
+      <JsonLd data={productJsonLd(product)} />
       <Navigation />
       <div className="min-h-screen pt-24">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

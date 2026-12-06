@@ -4,11 +4,16 @@ import { ShopFilters } from '@/components/shop/shop-filters'
 import { CompareBar } from '@/components/shop/compare-bar'
 import Navigation from '@/components/layout/navigation'
 import Footer from '@/components/layout/footer'
+import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/site"
 
-export const metadata = {
-  title: 'Shop | Bicycles2U',
-  description: 'Browse our collection of premium road bikes and triathlon bikes.',
-}
+export const metadata: Metadata = pageMetadata({
+  title: "Second-Hand Road & Triathlon Bikes for Sale",
+  description:
+    "Quality pre-owned road, triathlon and TT bikes for sale in Sydney, checked and serviced by Bicycles2U in Queens Park. Filter by size, frame and groupset.",
+  path: "/shop",
+  ogImage: "shop",
+})
 
 async function ProductList({ initialSize, initialCategory }: { initialSize?: string; initialCategory?: string }) {
   if (!isShopifyConfigured()) {
