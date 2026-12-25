@@ -15,7 +15,7 @@ export async function GET() {
     `- Hours: ${BUSINESS.hours}`,
     '- Sells premium pre-owned road, triathlon and time trial bikes only (no e-bikes or mountain bikes).',
     '- Buying is by enquiry: use the Enquire button on a bike page, or call.',
-    '- Warranty on second-hand bikes: carbon frame cracks 12 months from sale date; mechanical groupsets 6 months.',
+    '- Warranty on second-hand bikes: carbon frame 12 months from the sale date; mechanical groupset 6 months.',
     '',
     '## Pages',
     '',
@@ -23,8 +23,10 @@ export async function GET() {
     `- [Bike size calculator](${absoluteUrl('/bike-sizing')}): road bike frame size from height and inseam`,
     `- [First road bike guide](${absoluteUrl('/first-bike')}): what to look for when buying`,
     `- [Sell your bike](${absoluteUrl('/sell-bike')}): offer a road or triathlon bike to the shop`,
-    `- [Services and contact](${absoluteUrl('/#services')}): service packages from $59 and booking`,
-    `- [Terms and warranties](${absoluteUrl('/tos')})`,
+    `- [Services and contact](${absoluteUrl('/#services')}): service packages from $169 and booking`,
+    `- [Bike fitting](${absoluteUrl('/bike-fit')}): road, race and time trial fits from $99; a basic fit is free with every bike bought here`,
+    `- [Warranty](${absoluteUrl('/warranty')}): what the second-hand bike warranty covers and how to claim`,
+    `- [Terms of service](${absoluteUrl('/tos')})`,
   ]
 
   if (isShopifyConfigured()) {

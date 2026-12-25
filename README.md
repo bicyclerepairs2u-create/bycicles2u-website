@@ -56,18 +56,20 @@ All of these are in [.env.example](.env.example). Set the same ones in the Verce
 app/                    Routes (App Router)
   page.tsx              Home page
   shop/                 Bike listings and bike detail pages
+  bike-fit/             Bike fitting packages and prices
   bike-sizing/          Frame size calculator
   first-bike/           First road bike buying guide
   sell-bike/            "Sell us your bike" form
-  tos/                  Terms of service and warranties
+  tos/                  Terms of service
+  warranty/             Second-hand bike warranty
   admin/                Admin login and bike upload (password protected)
   api/                  Form handlers, featured bikes, admin endpoints
 components/
   layout/               Navigation, footer, theme provider and toggle
   home/                 Home page sections (hero, featured, testimonials, brands, services, contact)
   shop/                 Product cards, grid, filters, compare and cart drawers
-  tools/                Bike sizing form, sell-a-bike form, first bike guide
-  legal/                Terms of service content (warranties are section 6)
+  tools/                Bike fit page, bike sizing form, sell-a-bike form, first bike guide
+  legal/                Terms of service and warranty content
   admin/                Bike upload form, image picker, tag preview
   providers/            Cart and compare context providers
   ui/                   shadcn/ui primitives in use

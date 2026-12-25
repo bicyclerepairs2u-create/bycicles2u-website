@@ -27,8 +27,9 @@ Secrets live only in Vercel environment variables and developers' `.env.local` f
 | Add a bike | Log in at `/admin/login`, then use `/admin/upload-bike`. The form creates and publishes the Shopify product with the right tags. |
 | Mark a bike sold or remove it | In Shopify admin, setting inventory to 0 keeps the bike listed with a "sold" badge. Archiving or unpublishing it removes it from the site. The shop reads Shopify live, so changes show on the next page load. |
 | Feature a bike on the home page | Add the `featured` tag to the product in Shopify |
-| Change service prices | `components/home/services-section.tsx`, `components/home/contact-section.tsx`, and any prices quoted in `components/legal/terms-of-service.tsx` |
-| Change warranty or terms | `components/legal/terms-of-service.tsx` (section 6 is warranties). Update the "Last updated" date at the top of that file. |
+| Change bike fit prices | `components/tools/bike-fit.tsx`, `components/home/contact-section.tsx`, `components/tools/bike-sizing-form.tsx` (sizing consultation) and `app/llms.txt/route.ts` |
+| Change service prices | `components/home/services-section.tsx`, `app/llms.txt/route.ts`, `components/home/contact-section.tsx`, and any prices quoted in `components/legal/terms-of-service.tsx` |
+| Change warranty or terms | `components/legal/warranty.tsx` and `components/legal/terms-of-service.tsx`. The warranty periods are also in section 6 of the terms, `app/warranty/page.tsx`, `app/llms.txt/route.ts` and the share image. Update the "Last updated" date at the top of the terms. |
 | Change contact details or hours | The phone number appears in several places: `components/layout/footer.tsx`, `components/home/contact-section.tsx`, `components/legal/terms-of-service.tsx`, `components/tools/sell-bike-form.tsx`, `app/shop/[handle]/enquire-button.tsx` and `app/api/enquire/route.ts`. Search for it and update every match. |
 | Rotate the admin password | Change `ADMIN_PASSWORD` in Vercel and redeploy. Changing `ADMIN_SESSION_SECRET` also logs everyone out. |
 

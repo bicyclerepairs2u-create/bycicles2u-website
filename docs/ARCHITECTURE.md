@@ -17,10 +17,12 @@ Sam (admin) ──► /admin/upload-bike ──► /api/admin/* ──► Shopif
 | `/` | `app/page.tsx` | Client page made of the sections in `components/home/` |
 | `/shop` | `app/shop/page.tsx` | Server component. Fetches up to 50 products from Shopify on each request (no cache). Filtering runs in the browser (`components/shop/shop-filters.tsx`). |
 | `/shop/[handle]` | `app/shop/[handle]/page.tsx` | Bike detail page with its own metadata. Buying is **enquire only**: the Enquire button posts to `/api/enquire`. |
+| `/bike-fit` | `app/bike-fit/page.tsx` | Bike fitting packages and prices, in `components/tools/bike-fit.tsx`. |
 | `/bike-sizing` | `app/bike-sizing/page.tsx` | Frame size calculator. Size bands are in `lib/bike-sizes.ts`. |
 | `/first-bike` | `app/first-bike/page.tsx` | Buying guide content |
 | `/sell-bike` | `app/sell-bike/page.tsx` | Form for people selling a bike to the shop |
-| `/tos` | `app/tos/page.tsx` | Terms of service. Warranties are section 6 of `components/legal/terms-of-service.tsx`. |
+| `/tos` | `app/tos/page.tsx` | Terms of service, in `components/legal/terms-of-service.tsx`. |
+| `/warranty` | `app/warranty/page.tsx` | Second-hand bike warranty, in `components/legal/warranty.tsx`. |
 | `/admin/login`, `/admin/upload-bike` | `app/admin/` | Password-protected bike upload |
 
 ## API routes

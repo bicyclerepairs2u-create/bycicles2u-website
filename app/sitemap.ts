@@ -12,9 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: absoluteUrl('/shop'), lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: absoluteUrl('/bike-fit'), changeFrequency: 'monthly', priority: 0.8 },
     { url: absoluteUrl('/bike-sizing'), changeFrequency: 'yearly', priority: 0.6 },
     { url: absoluteUrl('/first-bike'), changeFrequency: 'yearly', priority: 0.6 },
     { url: absoluteUrl('/sell-bike'), changeFrequency: 'yearly', priority: 0.5 },
+    { url: absoluteUrl('/warranty'), changeFrequency: 'yearly', priority: 0.4 },
     { url: absoluteUrl('/tos'), changeFrequency: 'yearly', priority: 0.2 },
   ]
 

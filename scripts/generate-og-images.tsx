@@ -24,7 +24,9 @@ export const OG_PAGES = [
   { file: 'bike-sizing', eyebrow: 'Size calculator', title: 'Find your road bike frame size', sub: 'From your height and inseam, in a minute' },
   { file: 'first-bike', eyebrow: "Buyer's guide", title: 'Buying your first road bike', sub: 'Sizing, frames, groupsets and budget' },
   { file: 'sell-bike', eyebrow: 'Sell your bike', title: 'Get an offer on your road or tri bike', sub: 'Send us the details and a few photos' },
-  { file: 'tos', eyebrow: 'Terms & warranties', title: '12-month carbon frame warranty', sub: '6-month groupset warranty on second-hand bikes' },
+  { file: 'bike-fit', eyebrow: 'Bike fitting', title: 'Road, race & TT bike fitting', sub: 'A basic fit is free with every bike' },
+  { file: 'warranty', eyebrow: 'Warranty', title: '12-month carbon frame warranty', sub: '6-month groupset warranty on second-hand bikes' },
+  { file: 'tos', eyebrow: 'Terms of service', title: 'Servicing, sales & collection', sub: 'Our terms, in one place' },
 ]
 
 async function dataUrl(buf: Buffer, mime: string) {
