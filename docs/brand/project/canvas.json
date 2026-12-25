@@ -1,0 +1,776 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T09:44:53.637Z"
+ },
+ "title": "Bicycles2U logo and brand options",
+ "launch": {
+  "view": "canvas",
+  "page": "round2"
+ },
+ "pages": [
+  {
+   "id": "round1",
+   "name": "Round 1"
+  },
+  {
+   "id": "round2",
+   "name": "Round 2"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1A Ring and name"
+  },
+  "Logo-1B.dc.html": {
+   "x": 720,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1B Solid ring"
+  },
+  "Logo-1C.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C Five-arm crank"
+  },
+  "Logo-1D.dc.html": {
+   "x": 2160,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1D Stacked"
+  },
+  "Logo-1E.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1E Rising ring"
+  },
+  "Logo-1F.dc.html": {
+   "x": 3600,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1F Workshop stamp"
+  },
+  "Logo-2A.dc.html": {
+   "x": 0,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "2A Refined"
+  },
+  "Logo-2B.dc.html": {
+   "x": 720,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "2B Sliced"
+  },
+  "Logo-2C.dc.html": {
+   "x": 1440,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "2C Stacked"
+  },
+  "Logo-2D.dc.html": {
+   "x": 2160,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "2D Number plate"
+  },
+  "Logo-2E.dc.html": {
+   "x": 2880,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "2E Road line"
+  },
+  "Logo-2F.dc.html": {
+   "x": 3600,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "2F Short form"
+  },
+  "Logo-3A.dc.html": {
+   "x": 0,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "3A Refined road bike"
+  },
+  "Logo-3B.dc.html": {
+   "x": 720,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "3B Triathlon bike"
+  },
+  "Logo-3C.dc.html": {
+   "x": 1440,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "3C Side by side"
+  },
+  "Logo-3D.dc.html": {
+   "x": 2160,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "3D Bike disc"
+  },
+  "Logo-3E.dc.html": {
+   "x": 2880,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "3E Frame only"
+  },
+  "Logo-3F.dc.html": {
+   "x": 3600,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "3F Riding the name"
+  },
+  "Palette-1.dc.html": {
+   "x": 0,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Palette 1 Current, tidied"
+  },
+  "Palette-2.dc.html": {
+   "x": 720,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Palette 2 Bronte coast"
+  },
+  "Palette-3.dc.html": {
+   "x": 1440,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Palette 3 Race day"
+  },
+  "Palette-4.dc.html": {
+   "x": 2160,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Palette 4 Workshop hi-vis"
+  },
+  "Palette-5.dc.html": {
+   "x": 2880,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Palette 5 Club heritage"
+  },
+  "Palette-6.dc.html": {
+   "x": 3600,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Palette 6 Cobalt and gum"
+  },
+  "Direction-A.dc.html": {
+   "x": 0,
+   "y": 4200,
+   "w": 1360,
+   "h": 960,
+   "title": "Direction A Workshop"
+  },
+  "Direction-B.dc.html": {
+   "x": 1440,
+   "y": 4200,
+   "w": 1360,
+   "h": 960,
+   "title": "Direction B Race day"
+  },
+  "Direction-C.dc.html": {
+   "x": 2880,
+   "y": 4200,
+   "w": 1360,
+   "h": 960,
+   "title": "Direction C Bronte coast"
+  },
+  "R2-1C-1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C-1 Four-arm race crank",
+   "page": "round2"
+  },
+  "R2-1C-2.dc.html": {
+   "x": 720,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C-2 Double ring",
+   "page": "round2"
+  },
+  "R2-1C-3.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C-3 With crank and pedal",
+   "page": "round2"
+  },
+  "R2-1C-4.dc.html": {
+   "x": 2160,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C-4 Chain underline",
+   "page": "round2"
+  },
+  "R2-1C-5.dc.html": {
+   "x": 2880,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C-5 Solid, cut out",
+   "page": "round2"
+  },
+  "R2-1C-6.dc.html": {
+   "x": 3600,
+   "y": 0,
+   "w": 640,
+   "h": 560,
+   "title": "1C-6 Outline",
+   "page": "round2"
+  },
+  "R2-1E-1.dc.html": {
+   "x": 0,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "1E-1 Fine spokes",
+   "page": "round2"
+  },
+  "R2-1E-2.dc.html": {
+   "x": 720,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "1E-2 Over the water",
+   "page": "round2"
+  },
+  "R2-1E-3.dc.html": {
+   "x": 1440,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "1E-3 Name under the arch",
+   "page": "round2"
+  },
+  "R2-1E-4.dc.html": {
+   "x": 2160,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "1E-4 Layered blues",
+   "page": "round2"
+  },
+  "R2-1E-5.dc.html": {
+   "x": 2880,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "1E-5 Solid sun",
+   "page": "round2"
+  },
+  "R2-1E-6.dc.html": {
+   "x": 3600,
+   "y": 1000,
+   "w": 640,
+   "h": 560,
+   "title": "1E-6 On the horizon",
+   "page": "round2"
+  },
+  "R2-2E-1.dc.html": {
+   "x": 0,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "2E-1 Climb profile",
+   "page": "round2"
+  },
+  "R2-2E-2.dc.html": {
+   "x": 720,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "2E-2 Road with centre line",
+   "page": "round2"
+  },
+  "R2-2E-3.dc.html": {
+   "x": 1440,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "2E-3 Twin lines",
+   "page": "round2"
+  },
+  "R2-2E-4.dc.html": {
+   "x": 2160,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "2E-4 Hairpin",
+   "page": "round2"
+  },
+  "R2-2E-5.dc.html": {
+   "x": 2880,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "2E-5 Rolling wheel",
+   "page": "round2"
+  },
+  "R2-2E-6.dc.html": {
+   "x": 3600,
+   "y": 2000,
+   "w": 640,
+   "h": 560,
+   "title": "2E-6 Cut through",
+   "page": "round2"
+  },
+  "R2-Blue-1.dc.html": {
+   "x": 0,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Blue 1 Cyan and orange",
+   "page": "round2"
+  },
+  "R2-Blue-2.dc.html": {
+   "x": 720,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Blue 2 Electric blue and red",
+   "page": "round2"
+  },
+  "R2-Blue-3.dc.html": {
+   "x": 1440,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Blue 3 Sky and yellow",
+   "page": "round2"
+  },
+  "R2-Blue-4.dc.html": {
+   "x": 2160,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Blue 4 Harbour and coral",
+   "page": "round2"
+  },
+  "R2-Blue-5.dc.html": {
+   "x": 2880,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Blue 5 Steel and vermilion",
+   "page": "round2"
+  },
+  "R2-Blue-6.dc.html": {
+   "x": 3600,
+   "y": 3000,
+   "w": 640,
+   "h": 760,
+   "title": "Blue 6 Ultramarine and lime",
+   "page": "round2"
+  },
+  "R2-Pink-1.dc.html": {
+   "x": 0,
+   "y": 4200,
+   "w": 640,
+   "h": 760,
+   "title": "Pink 1 Cyan and hot pink",
+   "page": "round2"
+  },
+  "R2-Pink-2.dc.html": {
+   "x": 720,
+   "y": 4200,
+   "w": 640,
+   "h": 760,
+   "title": "Pink 2 Electric and bubblegum",
+   "page": "round2"
+  },
+  "R2-Pink-3.dc.html": {
+   "x": 1440,
+   "y": 4200,
+   "w": 640,
+   "h": 760,
+   "title": "Pink 3 Sky and magenta",
+   "page": "round2"
+  },
+  "R2-Pink-4.dc.html": {
+   "x": 2160,
+   "y": 4200,
+   "w": 640,
+   "h": 760,
+   "title": "Pink 4 Royal and blush",
+   "page": "round2"
+  },
+  "R2-Pink-5.dc.html": {
+   "x": 2880,
+   "y": 4200,
+   "w": 640,
+   "h": 760,
+   "title": "Pink 5 Harbour and flamingo",
+   "page": "round2"
+  },
+  "R2-Pink-6.dc.html": {
+   "x": 3600,
+   "y": 4200,
+   "w": 640,
+   "h": 760,
+   "title": "Pink 6 Pink leads, blue accents",
+   "page": "round2"
+  },
+  "R2-Font-1.dc.html": {
+   "x": 0,
+   "y": 5400,
+   "w": 640,
+   "h": 760,
+   "title": "Font 1 Archivo Expanded",
+   "page": "round2"
+  },
+  "R2-Font-2.dc.html": {
+   "x": 720,
+   "y": 5400,
+   "w": 640,
+   "h": 760,
+   "title": "Font 2 Saira Extra Condensed",
+   "page": "round2"
+  },
+  "R2-Font-3.dc.html": {
+   "x": 1440,
+   "y": 5400,
+   "w": 640,
+   "h": 760,
+   "title": "Font 3 Kanit",
+   "page": "round2"
+  },
+  "R2-Font-4.dc.html": {
+   "x": 2160,
+   "y": 5400,
+   "w": 640,
+   "h": 760,
+   "title": "Font 4 Chakra Petch",
+   "page": "round2"
+  },
+  "R2-Font-5.dc.html": {
+   "x": 2880,
+   "y": 5400,
+   "w": 640,
+   "h": 760,
+   "title": "Font 5 Unbounded",
+   "page": "round2"
+  },
+  "R2-Font-6.dc.html": {
+   "x": 3600,
+   "y": 5400,
+   "w": 640,
+   "h": 760,
+   "title": "Font 6 Big Shoulders",
+   "page": "round2"
+  },
+  "R2-Texture-1.dc.html": {
+   "x": 0,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 1 Film grain",
+   "page": "round2"
+  },
+  "R2-Texture-2.dc.html": {
+   "x": 720,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 2 Grainy blue fade",
+   "page": "round2"
+  },
+  "R2-Texture-3.dc.html": {
+   "x": 1440,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 3 Carbon weave",
+   "page": "round2"
+  },
+  "R2-Texture-4.dc.html": {
+   "x": 2160,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 4 Asphalt",
+   "page": "round2"
+  },
+  "R2-Texture-5.dc.html": {
+   "x": 2880,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 5 Halftone",
+   "page": "round2"
+  },
+  "R2-Texture-6.dc.html": {
+   "x": 3600,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 6 Pink and blue fade",
+   "page": "round2"
+  },
+  "R2-Texture-7.dc.html": {
+   "x": 4320,
+   "y": 6600,
+   "w": 640,
+   "h": 560,
+   "title": "Texture 7 Worn print",
+   "page": "round2"
+  },
+  "R2-Mix-1.dc.html": {
+   "x": 0,
+   "y": 7600,
+   "w": 1360,
+   "h": 960,
+   "title": "Mix 1 Chainring, carbon, orange",
+   "page": "round2"
+  },
+  "R2-Mix-2.dc.html": {
+   "x": 1440,
+   "y": 7600,
+   "w": 1360,
+   "h": 960,
+   "title": "Mix 2 Rising ring, grainy blue, yellow",
+   "page": "round2"
+  },
+  "R2-Mix-3.dc.html": {
+   "x": 2880,
+   "y": 7600,
+   "w": 1360,
+   "h": 960,
+   "title": "Mix 3 Road line, asphalt, sky and orange",
+   "page": "round2"
+  },
+  "R2-Mix-4.dc.html": {
+   "x": 4320,
+   "y": 7600,
+   "w": 1360,
+   "h": 960,
+   "title": "Mix 4 Rising ring, pink and blue fade",
+   "page": "round2"
+  },
+  "R2-Mix-5.dc.html": {
+   "x": 5760,
+   "y": 7600,
+   "w": 1360,
+   "h": 960,
+   "title": "Mix 5 Chainring, grain, cyan and hot pink",
+   "page": "round2"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Logo-1B.dc.html",
+  "Logo-1C.dc.html",
+  "Logo-1D.dc.html",
+  "Logo-1E.dc.html",
+  "Logo-1F.dc.html",
+  "Logo-2A.dc.html",
+  "Logo-2B.dc.html",
+  "Logo-2C.dc.html",
+  "Logo-2D.dc.html",
+  "Logo-2E.dc.html",
+  "Logo-2F.dc.html",
+  "Logo-3A.dc.html",
+  "Logo-3B.dc.html",
+  "Logo-3C.dc.html",
+  "Logo-3D.dc.html",
+  "Logo-3E.dc.html",
+  "Logo-3F.dc.html",
+  "Palette-1.dc.html",
+  "Palette-2.dc.html",
+  "Palette-3.dc.html",
+  "Palette-4.dc.html",
+  "Palette-5.dc.html",
+  "Palette-6.dc.html",
+  "Direction-A.dc.html",
+  "Direction-B.dc.html",
+  "Direction-C.dc.html",
+  "R2-1C-1.dc.html",
+  "R2-1C-2.dc.html",
+  "R2-1C-3.dc.html",
+  "R2-1C-4.dc.html",
+  "R2-1C-5.dc.html",
+  "R2-1C-6.dc.html",
+  "R2-1E-1.dc.html",
+  "R2-1E-2.dc.html",
+  "R2-1E-3.dc.html",
+  "R2-1E-4.dc.html",
+  "R2-1E-5.dc.html",
+  "R2-1E-6.dc.html",
+  "R2-2E-1.dc.html",
+  "R2-2E-2.dc.html",
+  "R2-2E-3.dc.html",
+  "R2-2E-4.dc.html",
+  "R2-2E-5.dc.html",
+  "R2-2E-6.dc.html",
+  "R2-Blue-1.dc.html",
+  "R2-Blue-2.dc.html",
+  "R2-Blue-3.dc.html",
+  "R2-Blue-4.dc.html",
+  "R2-Blue-5.dc.html",
+  "R2-Blue-6.dc.html",
+  "R2-Pink-1.dc.html",
+  "R2-Pink-2.dc.html",
+  "R2-Pink-3.dc.html",
+  "R2-Pink-4.dc.html",
+  "R2-Pink-5.dc.html",
+  "R2-Pink-6.dc.html",
+  "R2-Font-1.dc.html",
+  "R2-Font-2.dc.html",
+  "R2-Font-3.dc.html",
+  "R2-Font-4.dc.html",
+  "R2-Font-5.dc.html",
+  "R2-Font-6.dc.html",
+  "R2-Texture-1.dc.html",
+  "R2-Texture-2.dc.html",
+  "R2-Texture-3.dc.html",
+  "R2-Texture-4.dc.html",
+  "R2-Texture-5.dc.html",
+  "R2-Texture-6.dc.html",
+  "R2-Texture-7.dc.html",
+  "R2-Mix-1.dc.html",
+  "R2-Mix-2.dc.html",
+  "R2-Mix-3.dc.html",
+  "R2-Mix-4.dc.html",
+  "R2-Mix-5.dc.html"
+ ],
+ "notes": {
+  "t0": {
+   "x": 0,
+   "y": -250,
+   "text": "Logo 1: chainring",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "t1": {
+   "x": 0,
+   "y": 750,
+   "text": "Logo 2: speed wordmark",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "t2": {
+   "x": 0,
+   "y": 1750,
+   "text": "Logo 3: road bike",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "t3": {
+   "x": 0,
+   "y": 2750,
+   "text": "Colour palettes, shown on all three logos",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "t4": {
+   "x": 0,
+   "y": 3950,
+   "text": "Three brand directions in use",
+   "kind": "title1",
+   "maxW": 4240
+  },
+  "r2a": {
+   "x": 0,
+   "y": -250,
+   "text": "1C five-arm crank",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2b": {
+   "x": 0,
+   "y": 750,
+   "text": "1E rising ring",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2c": {
+   "x": 0,
+   "y": 1750,
+   "text": "2E road line",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2d": {
+   "x": 0,
+   "y": 2750,
+   "text": "Blues, each with one accent",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2h": {
+   "x": 0,
+   "y": 3950,
+   "text": "Blues with a pink accent",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2e": {
+   "x": 0,
+   "y": 5150,
+   "text": "Fonts, on all three logos",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2f": {
+   "x": 0,
+   "y": 6350,
+   "text": "Textures and noise",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  },
+  "r2g": {
+   "x": 0,
+   "y": 7350,
+   "text": "Put together",
+   "kind": "title1",
+   "maxW": 4240,
+   "page": "round2"
+  }
+ },
+ "designSystems": []
+}

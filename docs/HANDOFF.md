@@ -45,11 +45,11 @@ Secrets live only in Vercel environment variables and developers' `.env.local` f
 
 ## Work in progress
 
-All finished work is on one branch, **`feat/site-update`**, as separate commits: signed admin sessions, code cleanup, docs, the warranty change, the Supabase schema migration and SEO. Merge it to `main` to release it. Before deploying, set `ADMIN_SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL` in Vercel.
+All finished work is on one branch, **`feat/site-update`**, as separate commits: signed admin sessions, code cleanup, docs, the warranty change, the Supabase schema migration, SEO and logo options ([docs/brand](brand/README.md)). Merge it to `main` to release it. Before deploying, set `ADMIN_SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL` in Vercel.
 
 The older branches `chore/repo-cleanup`, `fix/warranty-terms` and `feat/supabase-migration` are contained in it and can be deleted.
 
-Not built yet: subscription servicing (a first attempt failed and left no code), the Shopify → Supabase data move, the new upload flow, moving photo resizing off Vercel, and the Stripe backend.
+Not built yet: subscription servicing, the Shopify → Supabase data move, the new upload flow, moving photo resizing off Vercel, and the Stripe backend.
 
 Decisions already made:
 
